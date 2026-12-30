@@ -1,7 +1,7 @@
 version: 2
 updates:
   - package-ecosystem: pip
-    directory: "/"
+    directories: ["/families/arede-sans", "/families/arede-tech"]
     schedule:
       interval: weekly
     open-pull-requests-limit: 0

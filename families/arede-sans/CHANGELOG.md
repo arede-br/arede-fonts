@@ -7,7 +7,7 @@ Marcel autorizou a publicação pública e a submissão ao Google Fonts. Desenho
 - Versão 1.000 (`head.fontRevision`, nameID 5).
 - Copyright com a URL do repositório nas fontes (nameID 0) e na primeira linha de `OFL.txt`.
 - Pastas no formato do Google Fonts: `fonts/variable` passa a ser a variável **sem hinting** (o que o Google Fonts recebe para famílias novas), `fonts/com-hinting` guarda a variável com ttfautohint, `fonts/ttf` (antes `fonts/estaticas`, 18 estáticas com hinting) e `fonts/webfonts` (antes `fonts/web`). `fonts/sem-hinting` deixa de existir.
-- `CONTRIBUTORS.txt`; README público em inglês, com imagem, instruções de construção e declaração do uso de IA; as notas técnicas em português vão para `documentation/notas-de-desenvolvimento.md`.
+- `CONTRIBUTORS.txt`; README público em inglês, com imagem, instruções de construção e declaração do uso de IA; as notas técnicas em português vão para `documentation/development.md`.
 - `scripts/qa.sh` sem nenhuma exclusão: Fontbakery 0 FAIL e 0 ERROR, 12 avisos revisados.
 
 ## Licença (2026-12-16)
@@ -16,7 +16,7 @@ SIL Open Font License 1.1 sem Reserved Font Name, decidida pelo Marcel; titulare
 
 ## 0.004 (referência desde 2026-12-16; uso institucional privado, não publicada)
 
-Aprovada artisticamente pelo Marcel em 2026-12-16, com o nome **Arede Sans** definitivo e a investigação artística encerrada. `fonts/variable` e `sources/` passam a ser a 0.004 (build padrão); a 0.003 fica em `fonts/historico/0.003` (reproduzível com `ARDE_EXP=c0003`) e a 0.002 em `fonts/historico/0.002`, ambas verificadas bit a bit na CI. Relatório: `documentation/investigacao-0.004.md`.
+Aprovada artisticamente pelo Marcel em 2026-12-16, com o nome **Arede Sans** definitivo e a investigação artística encerrada. `fonts/variable` e `sources/` passam a ser a 0.004 (build padrão); a 0.003 fica em `fonts/historico/0.003` (reproduzível com `ARDE_EXP=c0003`) e a 0.002 em `fonts/historico/0.002`, ambas verificadas bit a bit na CI. Relatório: `documentation/history/investigacao-0.004.md`.
 
 Integração para uso institucional privado, sem mudança de desenho:
 
@@ -24,7 +24,7 @@ Integração para uso institucional privado, sem mudança de desenho:
 - `fonts/estaticas`: 18 instâncias TTF (9 pesos, romano e itálico), com hinting, geradas por `scripts/distribuicao.py` com nomes RIBBI e família tipográfica; conferidas contra a variável (avanços e recursos OpenType) e no Fontbakery (perfil universal, sem falhas).
 - `fonts/web`: WOFF2 das variáveis e `arede-sans.css`.
 - `scripts/build.sh` passa a gerar tudo; a CI reconstrói e exige igualdade com os arquivos versionados.
-- Guia de uso (`documentation/uso-institucional.md`) e condições de licenciamento para decisão (`documentation/licenciamento.md`). Nenhuma licença adicionada; nada publicado.
+- Guia de uso (`documentation/usage.md`) e condições de licenciamento para decisão (`documentation/history/licenciamento.md`). Nenhuma licença adicionada; nada publicado.
 
 Conteúdo da 0.004, como aprovado (antes candidata):
 
@@ -39,7 +39,7 @@ Conteúdo da 0.004, como aprovado (antes candidata):
 
 ## 0.003 (investigação óptica; referência de desenvolvimento até a 0.004, privada, não publicada)
 
-Adotada pelo Marcel em 2026-12-16 como referência de desenvolvimento: `fonts/variable` e `sources/` passam a ser a 0.003 (build padrão). A 0.002 fica em `fonts/historico/0.002/`, na tag `v0.002` e reproduzível bit a bit com `ARDE_EXP=v0002` (verificado na CI). Relatório: `documentation/investigacao-0.003.md`.
+Adotada pelo Marcel em 2026-12-16 como referência de desenvolvimento: `fonts/variable` e `sources/` passam a ser a 0.003 (build padrão). A 0.002 fica em `fonts/historico/0.002/`, na tag `v0.002` e reproduzível bit a bit com `ARDE_EXP=v0002` (verificado na CI). Relatório: `documentation/history/investigacao-0.003.md`.
 
 - Quatro experimentos compilados separadamente (romano e itálico, 100 a 900), por operadores paramétricos do build, inativos por padrão: `scripts/arede_sans/optica.py`, `overshoot.py`, `superelipse.py`, `encontros.py`; `scripts/exp.sh` compila variantes em `build/exp/`. Sem `ARDE_EXP` a 0.002 sai idêntica bit a bit.
 - Adotado na candidata: altura-x 540 com metade do crescimento na largura; Regular com haste 64 (100 e 900 iguais); overshoot de 6 (minúsculas) e 8 (capitulares e algarismos); h com o arco do n; m 6% mais largo. Ascendentes em 700, t sobe 20, ganchos de f, g, j, y reduzidos, pingos, acentos e pontuação da zona da altura-x acompanham.

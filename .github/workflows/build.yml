@@ -1,0 +1,95 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check release control flow (offline)
+        run: python3 -m unittest discover -s tests -v
+
+  arede-tech:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: families/arede-tech
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: families/arede-tech/requirements.txt
+      - name: Install build tools
+        run: pip install -r requirements.txt
+      - name: Keep the committed fonts for comparison
+        run: mkdir -p build/committed && cp -r fonts build/committed/
+      - name: Build fonts
+        run: ./scripts/build.sh
+      - name: Rebuilt fonts must equal the committed ones
+        run: python ../../scripts/check_committed_fonts.py build/committed/fonts fonts
+      - name: Check fonts (Fontbakery, Google Fonts profile)
+        run: |
+          fontbakery check-googlefonts --succinct -l FAIL --html fontbakery-report.html "fonts/variable/AredeTech[wght].ttf"
+          fontbakery check-googlefonts --succinct -l FAIL fonts/ttf/*.ttf
+      - name: Upload fonts and report
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: arede-tech-fonts
+          path: |
+            families/arede-tech/fonts/
+            families/arede-tech/fontbakery-report.html
+
+  arede-sans:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: families/arede-sans
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: families/arede-sans/requirements.txt
+      - name: Install build tools
+        run: pip install -r requirements.txt
+      - name: Keep the committed fonts for comparison
+        run: mkdir -p build/committed && cp -r fonts build/committed/
+      - name: Build fonts (variable, hinted statics, WOFF2)
+        run: ./scripts/build.sh
+      - name: Check fonts (shaping tests and Fontbakery, Google Fonts profile)
+        run: ./scripts/qa.sh
+      - name: Rebuilt fonts must equal the committed ones
+        run: python ../../scripts/check_committed_fonts.py build/committed/fonts fonts
+      - name: Reproduce 0.003 and 0.002 (archived, must stay bit-identical)
+        run: |
+          ./scripts/exp.sh c0003 c0003
+          ./scripts/exp.sh v0002 v0002
+          python - <<'PY'
+          from fontTools.ttLib import TTFont
+          for ver, exp in (("0.003", "c0003"), ("0.002", "v0002")):
+              for f in ("AredeSans[wght].ttf", "AredeSans-Italic[wght].ttf"):
+                  a, b = TTFont(f"fonts/historico/{ver}/" + f), TTFont(f"build/exp/{exp}/fonts/variable/" + f)
+                  for t in ("glyf", "gvar", "hmtx", "GPOS", "GSUB", "GDEF", "OS/2", "cmap"):
+                      assert a.getTableData(t) == b.getTableData(t), (ver, f, t)
+              print(ver, "reproduced bit-identical")
+          PY
+      - name: Upload fonts and report
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: arede-sans-fonts
+          path: |
+            families/arede-sans/fonts/
+            families/arede-sans/build/qa/fontbakery*.html

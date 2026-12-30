@@ -40,6 +40,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: ./scripts/publish_release.sh preflight
+      - name: The fonts must carry the version being released
+        run: python3 scripts/check_font_version.py "families/$FAMILY/fonts" "$VERSION"
       - name: Release notes from CHANGELOG
         run: |
           mkdir -p dist

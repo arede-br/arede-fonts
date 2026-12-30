@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -161,6 +162,14 @@ class PublishReleaseTests(unittest.TestCase):
                 r, writes = self.run_case(scenario)
                 self.assertNotEqual(r.returncode, 0)
                 self.assertEqual(writes, ["tag", "draft", "upload"])
+
+    def test_fonts_must_carry_the_released_version(self):
+        check = [sys.executable, str(ROOT / "scripts/check_font_version.py")]
+        for family in ("arede-sans", "arede-tech"):
+            fonts = str(ROOT / "families" / family / "fonts")
+            with self.subTest(family=family):
+                self.assertNotEqual(subprocess.run([*check, fonts, "0.004"], capture_output=True).returncode, 0)
+                self.assertNotEqual(subprocess.run([*check, fonts + "/none", "1.000"], capture_output=True).returncode, 0)
 
 
 if __name__ == "__main__":

@@ -14,3 +14,5 @@ python3 scripts/derivation/make_display.py sources/AredeDisplay-Regular.ufo
 ```
 
 From 1.0 on, `sources/AredeDisplay-Regular.ufo` is the source of truth; edit it directly.
+
+The aredebr/arede-grotesk repository is no longer available, so the 1.0 derivation cannot be run again. `AredeGrotesk-Regular.woff2`, in this folder, is the compiled Arede Grotesk 1.1 that the Arede Display specimen used, kept as a record under the same license.

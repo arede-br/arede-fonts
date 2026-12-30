@@ -1,8 +1,8 @@
 # gftools builder configuration (https://github.com/googlefonts/gftools)
 # Build with: gftools builder sources/config.yaml
 sources:
-  - AredeDisplay.designspace
-familyName: Arede Display
+  - AredeTech.designspace
+familyName: Arede Tech
 axisOrder:
   - wght
 buildVariable: true

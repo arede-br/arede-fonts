@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.000 — 2026-12-30
+
+Arede Display becomes **Arede Tech**. The drawings, spacing, kerning and features are those of Arede Display 2.0.0.
+
+- New family name, file names and web addresses. The version count starts again at 1.000, with three decimal places, as in the rest of the collection.
+- The copyright notice names the Arede Tech Project Authors and the new repository, `arede-br/arede-fonts`. The credit to Space Grotesk and the license, the SIL Open Font License 1.1 without a Reserved Font Name, are unchanged.
+- The specimen no longer shows Arede Grotesk, whose repository is not available.
+
+Earlier versions were published as **Arede Display** at `aredebr/arede-display`.
+
 ## 2.0.0 — 2026-11-30
 
 Arede Display becomes a family. Design by Marcel Arêde and Marcio Arêde.

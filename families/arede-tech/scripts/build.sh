@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds Arede Display from sources/ into fonts/ with the Google Fonts toolchain:
+# Builds Arede Tech from sources/ into fonts/ with the Google Fonts toolchain:
 # variable font (fonts/variable), static OTF and TTF, and WOFF2.
 # Requires: pip install -r requirements.txt
 set -euo pipefail

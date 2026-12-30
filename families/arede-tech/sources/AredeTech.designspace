@@ -17,44 +17,44 @@
     </axis>
   </axes>
   <sources>
-    <source filename="AredeDisplay-Light.ufo" name="Arede Display Light" familyname="Arede Display" stylename="Light">
+    <source filename="AredeTech-Light.ufo" name="Arede Tech Light" familyname="Arede Tech" stylename="Light">
       <location>
         <dimension name="Weight" xvalue="59.95"/>
       </location>
     </source>
-    <source filename="AredeDisplay-SemiBold.ufo" name="Arede Display SemiBold" familyname="Arede Display" stylename="SemiBold">
+    <source filename="AredeTech-SemiBold.ufo" name="Arede Tech SemiBold" familyname="Arede Tech" stylename="SemiBold">
       <location>
         <dimension name="Weight" xvalue="113.5"/>
       </location>
     </source>
-    <source filename="AredeDisplay-Bold.ufo" name="Arede Display Bold" familyname="Arede Display" stylename="Bold">
+    <source filename="AredeTech-Bold.ufo" name="Arede Tech Bold" familyname="Arede Tech" stylename="Bold">
       <location>
         <dimension name="Weight" xvalue="132"/>
       </location>
     </source>
   </sources>
   <instances>
-    <instance name="Arede Display Light" familyname="Arede Display" stylename="Light" filename="instances/AredeDisplay-Light.ufo" stylemapfamilyname="Arede Display Light" stylemapstylename="regular">
+    <instance name="Arede Tech Light" familyname="Arede Tech" stylename="Light" filename="instances/AredeTech-Light.ufo" stylemapfamilyname="Arede Tech Light" stylemapstylename="regular">
       <location>
         <dimension name="Weight" xvalue="59.95"/>
       </location>
     </instance>
-    <instance name="Arede Display Regular" familyname="Arede Display" stylename="Regular" filename="instances/AredeDisplay-Regular.ufo" stylemapfamilyname="Arede Display" stylemapstylename="regular">
+    <instance name="Arede Tech Regular" familyname="Arede Tech" stylename="Regular" filename="instances/AredeTech-Regular.ufo" stylemapfamilyname="Arede Tech" stylemapstylename="regular">
       <location>
         <dimension name="Weight" xvalue="78"/>
       </location>
     </instance>
-    <instance name="Arede Display Medium" familyname="Arede Display" stylename="Medium" filename="instances/AredeDisplay-Medium.ufo" stylemapfamilyname="Arede Display Medium" stylemapstylename="regular">
+    <instance name="Arede Tech Medium" familyname="Arede Tech" stylename="Medium" filename="instances/AredeTech-Medium.ufo" stylemapfamilyname="Arede Tech Medium" stylemapstylename="regular">
       <location>
         <dimension name="Weight" xvalue="96"/>
       </location>
     </instance>
-    <instance name="Arede Display SemiBold" familyname="Arede Display" stylename="SemiBold" filename="instances/AredeDisplay-SemiBold.ufo" stylemapfamilyname="Arede Display SemiBold" stylemapstylename="regular">
+    <instance name="Arede Tech SemiBold" familyname="Arede Tech" stylename="SemiBold" filename="instances/AredeTech-SemiBold.ufo" stylemapfamilyname="Arede Tech SemiBold" stylemapstylename="regular">
       <location>
         <dimension name="Weight" xvalue="113.5"/>
       </location>
     </instance>
-    <instance name="Arede Display Bold" familyname="Arede Display" stylename="Bold" filename="instances/AredeDisplay-Bold.ufo" stylemapfamilyname="Arede Display" stylemapstylename="bold">
+    <instance name="Arede Tech Bold" familyname="Arede Tech" stylename="Bold" filename="instances/AredeTech-Bold.ufo" stylemapfamilyname="Arede Tech" stylemapstylename="bold">
       <location>
         <dimension name="Weight" xvalue="132"/>
       </location>

@@ -1,69 +1,65 @@
-<p align="center"><img src="documentation/cover.png" alt="Arede Display: the arede wordmark and the lowercase alphabet" width="100%"></p>
+# Arede Tech
 
-# Arede Display
+![Arede Tech: the arede wordmark and the lowercase alphabet](documentation/cover.png)
 
-[![Latest release](https://img.shields.io/github/v/release/aredebr/arede-display?label=release&color=29553D)](https://github.com/aredebr/arede-display/releases/latest)
-[![License: OFL-1.1](https://img.shields.io/badge/license-OFL--1.1-6A8D82)](OFL.txt)
-[![Live specimen](https://img.shields.io/badge/specimen-live-D67457)](https://aredebr.github.io/arede-display/)
+Arede Tech is the a.rede typeface for technological expression: experimentation, innovation and discovery, in titles and posters. Every curve in it grows out of one letter, the hooked r of the arede wordmark. Its shoulder is the corner of every arch, bowl and hook, and its arm is the terminal of the a, the e and the c.
 
-Arede Display is the display typeface of the Arede brand — the face for the wordmark, titles and posters. Every curve in it grows out of one letter: the hooked r of the arede wordmark. Its shoulder is the corner of every arch, bowl and hook; its arm is the terminal of the a, the e, the c. The result is rounder and wider than [Arede Grotesk](https://github.com/aredebr/arede-grotesk), the text face of the brand, and the two are meant to be used together.
+Version 1.000. It is part of the [Arede font collection](../../README.md). Until December 2026 this family was called **Arede Display**. Arede Tech 1.000 has the same drawings, spacing and features as Arede Display 2.0, under a new name and a new version count.
 
-Designed by Marcel Arêde and Marcio Arêde. Derived from [Space Grotesk](https://github.com/floriankarsten/space-grotesk) by Florian Karsten and Květoslav Bartoš, and released under the [SIL Open Font License 1.1](OFL.txt): use it, embed it, modify it and redistribute it, free of charge, in personal and commercial work.
+[Live specimen](https://arede-br.github.io/arede-fonts/arede-tech/)
 
 ## Download
 
-**[Download Arede Display 2.0](https://github.com/aredebr/arede-display/releases/latest)** — variable font, OTF, TTF and WOFF2, with the license.
+Get the zip from the [releases](https://github.com/arede-br/arede-fonts/releases?q=arede-tech), or take the files from this folder:
 
-## Install
+| Where | Files | Folder |
+| --- | --- | --- |
+| Variable font | `AredeTech[wght].ttf` | `fonts/variable/` |
+| Desktop, macOS | `AredeTech-Regular.otf` and four more weights | `fonts/otf/` |
+| Desktop, Windows | `AredeTech-Regular.ttf` and four more weights | `fonts/ttf/` |
+| Web | `AredeTech[wght].woff2` and one file for each weight | `fonts/webfonts/` |
 
-- **macOS:** select the five files in `otf/` (Light, Regular, Medium, SemiBold, Bold), double-click and choose *Install Font*.
+## Install and use
+
+- **macOS:** select the five files in `otf/`, double-click and choose *Install Font*.
 - **Windows:** select the files in `ttf/`, right-click and choose *Install*.
-- **Figma, Adobe apps, Office:** the font shows up as **Arede Display** once installed.
+- **Figma, Adobe apps, Office:** the font shows up as **Arede Tech** once installed.
 
-## Use on the web
+On the web:
 
 ```css
 @font-face {
-  font-family: "Arede Display";
-  src: url("AredeDisplay[wght].woff2") format("woff2");
+  font-family: "Arede Tech";
+  src: url("AredeTech[wght].woff2") format("woff2");
   font-weight: 300 700;
   font-display: swap;
 }
-h1, h2 { font-family: "Arede Display", "Arede Grotesk", sans-serif; }
+h1, h2 { font-family: "Arede Tech", sans-serif; }
 ```
 
 Or straight from this repository through jsDelivr:
 
 ```
-https://cdn.jsdelivr.net/gh/aredebr/arede-display@v2.0.0/fonts/webfonts/AredeDisplay%5Bwght%5D.woff2
+https://cdn.jsdelivr.net/gh/arede-br/arede-fonts@arede-tech-v1.000/families/arede-tech/fonts/webfonts/AredeTech%5Bwght%5D.woff2
 ```
 
-## What is in 2.0
+### Coming from Arede Display
 
-- A family of five weights on a variable axis: Light 300, Regular 400, Medium 500, SemiBold 600 and Bold 700, with stems in equal steps (60, 78, 96, 114, 132). SemiBold is the weight of the wordmark and keeps the 1.0 lowercase drawing; the word arede is set exactly as in the logo.
-- Every capital on the Arede ruler and at the height of the l (661 units): Q and R with a diagonal leg, S with two bowls, a serifed I with short serifs; accents, punctuation and symbols follow the new cap height.
-- Lowercase l with a short foot, from the foot of the t.
-- New figures built from the same pieces: a plain narrow zero, diagonal 2 and 4, flat-topped 3, 5 with a slanted stem, 6 and 9 grown from the shoulder of the r, 8 with a smaller top bowl. Proportional figures, with fractions, superiors and inferiors drawn from them.
-- Tighter spacing throughout, and kerning rebuilt for the new shapes.
-- Full Latin, covering Portuguese and every language Space Grotesk covers. OpenType features: fractions, superiors and inferiors, ordinals, case-sensitive forms, ligatures and the alternate n (ss06).
-- Built and checked with the Google Fonts toolchain (gftools, fontbakery).
+Arede Tech is a separate family to the system, so both can be installed side by side. Change the family name and the file names where the font is used.
 
-## Live specimen
+- From **2.0**, the text looks the same.
+- From **1.0**, the look changes: 2.0 redrew the capitals and figures, tightened the spacing and added weights. The single 1.0 style, named Regular, has the weight of SemiBold (600) here.
 
-[aredebr.github.io/arede-display](https://aredebr.github.io/arede-display/)
+## What is in the family
 
-## Arede Display and Arede Grotesk
-
-| | Arede Display | Arede Grotesk |
-|---|---|---|
-| use | wordmark, titles, posters | text, interfaces |
-| a | two-storey, long curved hook | the logo's a |
-| corners | the r shoulder everywhere | squared bowls, notched joints |
-| width | round letters as wide as the o | narrower |
+- Five weights on a variable axis: Light 300, Regular 400, Medium 500, SemiBold 600 and Bold 700, with stems in equal steps (60, 78, 96, 114, 132). There is no italic.
+- Capitals at the height of the l (661 units): Q and R with a diagonal leg, S with two bowls and a serifed I.
+- Proportional figures built from the same pieces, with fractions, superiors and inferiors. There are no tabular figures.
+- Full Latin, covering Portuguese and every language Space Grotesk covers. OpenType features: fractions, superiors and inferiors, ordinals, case-sensitive forms, ligatures and the alternate n (`ss06`).
 
 ## Building from source
 
-The editable sources are the three masters in `sources/` (Light, SemiBold, Bold) and the designspace that joins them. With Python 3.10 or newer:
+The editable sources are the three masters in `sources/` (Light, SemiBold, Bold) and the designspace that joins them. With Python 3.10 or newer, from this folder:
 
 ```sh
 python3 -m venv .venv && source .venv/bin/activate
@@ -71,29 +67,24 @@ pip install -r requirements.txt
 ./scripts/build.sh
 ```
 
-Fonts land in `fonts/`, which is always generated by the build; never edit it by hand. Builds are reproducible: the fonts are stamped with the date of the last commit that changed `sources/`. GitHub Actions builds and checks the fonts on every push.
-
-The build uses the Google Fonts toolchain (`gftools builder sources/config.yaml`), and CI checks the fonts with the fontbakery Google Fonts profile.
+Fonts land in `fonts/`, which is always generated by the build; never edit it by hand. The fonts are stamped with the date of the last commit that changed `sources/`. Continuous integration builds the fonts, requires them to match the committed ones and checks them with the Fontbakery Google Fonts profile.
 
 To refresh the specimen and images after a change: `python3 scripts/make_specimen.py --png` (needs Playwright).
 
-To release, add a `## X.Y.Z — YYYY-MM-DD` section to `CHANGELOG.md`, merge it, wait for *Build* to pass on main, then dispatch *Release* on main with the stable version `X.Y.Z`. Preview the notes with `./scripts/release_notes.sh X.Y.Z`. The workflow builds the ZIP before creating the tag, verifies the uploaded draft asset digest and publishes the draft. It refuses existing tags/releases: never replace a released ZIP. If publication is interrupted after tag or draft creation, inspect the exact tag, draft and qualified asset before any recovery; do not delete or reuse a version automatically.
+`scripts/derivation/` records how the fonts were drawn, under the name they had then: version 1.0 from Arede Grotesk 1.1 and, in `v2/`, how 2.0 was built from 1.0. It is not part of the build.
 
-`scripts/derivation/` records how the fonts were drawn: version 1.0 from Arede Grotesk 1.1, and in `scripts/derivation/v2/` how 2.0 was built from 1.0. It is not part of the build.
+## How the family was made
 
-## Repository layout
+Designed by Marcel Arêde and Marcio Arêde. Derived from [Space Grotesk](https://github.com/floriankarsten/space-grotesk) by Florian Karsten and Květoslav Bartoš.
 
-- `sources/AredeDisplay-{Light,SemiBold,Bold}.ufo` and `sources/AredeDisplay.designspace` — the editable sources; `sources/config.yaml` — gftools builder configuration.
-- `fonts/` — variable font, static OTF and TTF, and WOFF2, generated.
-- `documentation/` — live specimen (`index.html`), cover and social images, and the Google Fonts article (`article/`).
-- `OFL.txt`, `AUTHORS.txt`, `CONTRIBUTORS.txt`, `CHANGELOG.md`.
+## Documentation
+
+- [Changelog](CHANGELOG.md)
+- [How 1.0 was derived](scripts/derivation/README.md) and [how 2.0 was built](scripts/derivation/v2/README.md)
+- [Google Fonts article](documentation/article/ARTICLE.en_us.html)
 
 ## Credits and license
 
-Arede Display — Copyright 2026 The Arede Display Project Authors. Designed by Marcel Arêde and Marcio Arêde for Arede.
+Copyright 2026 The Arede Tech Project Authors, derived from Space Grotesk, Copyright 2020 The Space Grotesk Project Authors. See [AUTHORS.txt](AUTHORS.txt) and [CONTRIBUTORS.txt](CONTRIBUTORS.txt).
 
-Derived from Space Grotesk — Copyright 2020 The Space Grotesk Project Authors (Florian Karsten, Květoslav Bartoš).
-
-Licensed under the SIL Open Font License, Version 1.1, without a Reserved Font Name. See [OFL.txt](OFL.txt).
-
-Arede and the arede logo are trademarks of Arede; the font license does not grant trademark rights.
+Licensed under the [SIL Open Font License 1.1](OFL.txt), without a Reserved Font Name. Arede and the arede logo are trademarks of Arede; the font license does not grant trademark rights.

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Uhorngrave" format="2">
+  <advance width="732"/>
+  <unicode hex="1EEA"/>
+  <outline>
+    <component base="U"/>
+    <component base="horncomb" xOffset="672.0788762296336" yOffset="618.375"/>
+    <component base="gravecomb" xOffset="373.6258762296341" yOffset="754.625"/>
+  </outline>
+</glyph>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ecircumflextilde" format="2">
+  <advance width="616"/>
+  <unicode hex="1EC4"/>
+  <outline>
+    <component base="E"/>
+    <component base="circumflexcomb" xOffset="334.03686184437646" yOffset="742.0250000000009"/>
+    <component base="tildecomb" xOffset="334.03686184437646" yOffset="905.574999999999"/>
+  </outline>
+</glyph>

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+build/
+.cache/
+*.log
+sources/.ninja_log
+sources/build.ninja
+sources/.ninja_deps

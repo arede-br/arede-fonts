@@ -1,0 +1,69 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install build tools
+        run: pip install -r requirements.txt
+      - name: Keep the committed fonts for comparison
+        run: mkdir -p build/committed && cp -r fonts build/committed/
+      - name: Build fonts (1.000, reference; variable, hinted statics, WOFF2)
+        run: ./scripts/build.sh
+      - name: Check fonts (shaping tests and Fontbakery, Google Fonts profile)
+        run: ./scripts/qa.sh
+      - name: Rebuilt fonts must equal the committed ones
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from fontTools.ttLib import TTFont
+          n = 0
+          for pasta in ("variable", "com-hinting", "ttf", "webfonts"):
+              for novo in sorted(Path("fonts", pasta).glob("*.*")):
+                  if novo.suffix not in (".ttf", ".woff2"):
+                      continue
+                  antigo = Path("build/committed/fonts", pasta, novo.name)
+                  a, b = TTFont(antigo), TTFont(novo)
+                  assert set(a.keys()) == set(b.keys()), (novo, "tabelas")
+                  for t in a.keys():
+                      if t in ("head", "GlyphOrder"):
+                          continue
+                      assert a.getTableData(t) == b.getTableData(t), (str(novo), t)
+                  n += 1
+          print(n, "fonts rebuilt identical to the committed ones")
+          PY
+      - name: Reproduce 0.003 and 0.002 (archived, must stay bit-identical)
+        run: |
+          ./scripts/exp.sh c0003 c0003
+          ./scripts/exp.sh v0002 v0002
+          python - <<'PY'
+          from fontTools.ttLib import TTFont
+          for ver, exp in (("0.003", "c0003"), ("0.002", "v0002")):
+              for f in ("AredeSans[wght].ttf", "AredeSans-Italic[wght].ttf"):
+                  a, b = TTFont(f"fonts/historico/{ver}/" + f), TTFont(f"build/exp/{exp}/fonts/variable/" + f)
+                  for t in ("glyf", "gvar", "hmtx", "GPOS", "GSUB", "GDEF", "OS/2", "cmap"):
+                      assert a.getTableData(t) == b.getTableData(t), (ver, f, t)
+              print(ver, "reproduced bit-identical")
+          PY
+      - name: Upload fonts and report
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: arede-sans-fonts
+          path: |
+            fonts/
+            build/qa/fontbakery*.html

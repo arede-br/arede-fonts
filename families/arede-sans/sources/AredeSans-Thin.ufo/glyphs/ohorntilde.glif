@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ohorntilde" format="2">
+  <advance width="571"/>
+  <unicode hex="1EE1"/>
+  <outline>
+    <component base="o"/>
+    <component base="horncomb" xOffset="526.5245540649925" yOffset="454.956939800946"/>
+    <component base="tildecomb" xOffset="284.4755689727357" yOffset="553.0250000000007"/>
+  </outline>
+</glyph>

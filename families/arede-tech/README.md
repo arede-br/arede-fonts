@@ -6,7 +6,7 @@ Arede Tech is the a.rede typeface for technological expression: experimentation,
 
 Version 1.000. It is part of the [Arede font collection](../../README.md). Until December 2026 this family was called **Arede Display**. Arede Tech 1.000 has the same drawings, spacing and features as Arede Display 2.0, under a new name and a new version count.
 
-[Live specimen](https://arede-br.github.io/arede-fonts/arede-tech/)
+[See the specimen](documentation/specimen.png). The same page, [documentation/index.html](documentation/index.html), opens in any browser after download.
 
 ## Download
 

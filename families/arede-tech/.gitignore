@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+build/
+master_ufo/
+instance_ufo/
+.DS_Store
+.venv/
+sources/instance_ufos/
+sources/build.ninja
+sources/.ninja_log

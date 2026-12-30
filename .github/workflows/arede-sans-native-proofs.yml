@@ -1,0 +1,53 @@
+# Native rendering proofs: the same page (families/arede-sans/tests/nativas) opened in Chrome on each system, with the
+# unhinted variable font (fonts/variable) and the ttfautohint one (fonts/com-hinting) side by side. Runs on demand.
+name: Arede Sans native proofs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prova:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: families/arede-sans
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Put the fonts in the page
+        run: |
+          mkdir -p tests/nativas/fontes/sem tests/nativas/fontes/com
+          cp fonts/variable/*.ttf tests/nativas/fontes/sem/
+          cp fonts/com-hinting/*.ttf tests/nativas/fontes/com/
+          ls -R tests/nativas/fontes
+      - name: Local server
+        run: |
+          python -m http.server 8123 > /dev/null 2>&1 &
+          sleep 3
+      - name: Capture in the system Chrome
+        run: |
+          case "$RUNNER_OS" in
+            Linux)   CHROME=google-chrome ;;
+            Windows) CHROME="/c/Program Files/Google/Chrome/Application/chrome.exe" ;;
+            macOS)   CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" ;;
+          esac
+          "$CHROME" --headless=new --hide-scrollbars --force-device-scale-factor=1 \
+            --window-size=1700,2350 --virtual-time-budget=8000 \
+            --screenshot="$PWD/prova-$RUNNER_OS.png" "http://localhost:8123/tests/nativas/index.html"
+          ls -l prova-*.png
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: prova-${{ runner.os }}
+          path: families/arede-sans/prova-*.png
+          retention-days: 14

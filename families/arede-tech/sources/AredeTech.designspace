@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="300" maximum="700" default="600">
+      <map input="300" output="59.95"/>
+      <map input="400" output="78"/>
+      <map input="500" output="96"/>
+      <map input="600" output="113.5"/>
+      <map input="700" output="132"/>
+      <labels>
+        <label uservalue="300" name="Light"/>
+        <label uservalue="400" name="Regular" elidable="true"/>
+        <label uservalue="500" name="Medium"/>
+        <label uservalue="600" name="SemiBold"/>
+        <label uservalue="700" name="Bold"/>
+      </labels>
+    </axis>
+  </axes>
+  <sources>
+    <source filename="AredeTech-Light.ufo" name="Arede Tech Light" familyname="Arede Tech" stylename="Light">
+      <location>
+        <dimension name="Weight" xvalue="59.95"/>
+      </location>
+    </source>
+    <source filename="AredeTech-SemiBold.ufo" name="Arede Tech SemiBold" familyname="Arede Tech" stylename="SemiBold">
+      <location>
+        <dimension name="Weight" xvalue="113.5"/>
+      </location>
+    </source>
+    <source filename="AredeTech-Bold.ufo" name="Arede Tech Bold" familyname="Arede Tech" stylename="Bold">
+      <location>
+        <dimension name="Weight" xvalue="132"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance name="Arede Tech Light" familyname="Arede Tech" stylename="Light" filename="instances/AredeTech-Light.ufo" stylemapfamilyname="Arede Tech Light" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="59.95"/>
+      </location>
+    </instance>
+    <instance name="Arede Tech Regular" familyname="Arede Tech" stylename="Regular" filename="instances/AredeTech-Regular.ufo" stylemapfamilyname="Arede Tech" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="78"/>
+      </location>
+    </instance>
+    <instance name="Arede Tech Medium" familyname="Arede Tech" stylename="Medium" filename="instances/AredeTech-Medium.ufo" stylemapfamilyname="Arede Tech Medium" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="96"/>
+      </location>
+    </instance>
+    <instance name="Arede Tech SemiBold" familyname="Arede Tech" stylename="SemiBold" filename="instances/AredeTech-SemiBold.ufo" stylemapfamilyname="Arede Tech SemiBold" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="113.5"/>
+      </location>
+    </instance>
+    <instance name="Arede Tech Bold" familyname="Arede Tech" stylename="Bold" filename="instances/AredeTech-Bold.ufo" stylemapfamilyname="Arede Tech" stylemapstylename="bold">
+      <location>
+        <dimension name="Weight" xvalue="132"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>
